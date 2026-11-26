@@ -174,25 +174,25 @@
         slot0_partition: partition@10000 {
             compatible = "zephyr,mapped-partition";
             label = "image-0";
-            reg = <0x10000 0x63C00>;
+            reg = <0x10000 0x64000>;
         };
 
-        slot1_partition: partition@73C00 {
+        slot1_partition: partition@74000 {
             compatible = "zephyr,mapped-partition";
             label = "image-1";
-            reg = <0x73C00 0x63C00>;
+            reg = <0x74000 0x64000>;
         };
 
-        storage_partition: partition@D7800 {
+        storage_partition: partition@D8000 {
             compatible = "zephyr,mapped-partition";
             label = "storage";
-            reg = <0xD7800 0xB000>;
+            reg = <0xD8000 0xB000>;
         };
 
-        littlefs_storage_partition: partition@E2800 {
+        littlefs_storage_partition: partition@E3000 {
             compatible = "zephyr,mapped-partition";
             label = "littlefs_storage";
-            reg = <0xE2800 0x82000>;
+            reg = <0xE3000 0x82000>;
         };
     };
 };

@@ -23,6 +23,7 @@
 #include "nfc_handlers.h"
 #include "gpio.h"
 #include "watchdog.h"
+#include "version.h"
 
 LOG_MODULE_REGISTER(main, LOG_LEVEL_INF);
 
@@ -265,7 +266,8 @@ int main(void) {
     enlock_on();
     //TODO: set battery state based on GPIO or charger detection
     battery_monitor_set_charge_state(BAT_STATE_DISCHARGING);
-
+    LOG_INF("=== Portable Controller v%02X ===", VERSION);
+    
     while (1) 
     {
         k_sleep(K_SECONDS(5));

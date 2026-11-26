@@ -1,0 +1,36 @@
+/* Keep MCUboot image slots aligned with the application partition table. */
+/delete-node/ &slot0_partition;
+/delete-node/ &slot1_partition;
+
+/*
+ * 关键：MCUboot 必须链接到 boot_partition(0x0)。
+ *
+ * 板级 DTS(nrf54l15dk_nrf54l15_cpuapp.dts) 里 chosen 的
+ * zephyr,code-partition 指向 slot0_partition，那是给 App 用的。
+ * MCUboot 自己的 boot/zephyr/app.overlay 本来会把 chosen 改成
+ * boot_partition，但本工程在 sysbuild.cmake 里设置了
+ * mcuboot_DTC_OVERLAY_FILE，覆盖掉了那个默认 overlay，
+ * 结果 MCUboot 被链接到 0x10000（和 App 同一个地址），
+ * west flash 时被 App 覆盖，0x0 处的引导程序永远得不到更新。
+ */
+/ {
+    chosen {
+        zephyr,code-partition = &boot_partition;
+    };
+};
+
+&cpuapp_rram {
+    partitions {
+        slot0_partition: partition@10000 {
+            compatible = "zephyr,mapped-partition";
+            label = "image-0";
+            reg = <0x10000 0x64000>;
+        };
+
+        slot1_partition: partition@74000 {
+            compatible = "zephyr,mapped-partition";
+            label = "image-1";
+            reg = <0x74000 0x64000>;
+        };
+    };
+};
