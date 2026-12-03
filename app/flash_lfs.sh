@@ -1,4 +1,8 @@
-JLinkExe -CommanderScript flash_lfs.jlink
+
+export PATH="$PATH:/c/Program Files/SEGGER/JLink_V982"
+# $env:PATH += ";C:\Program Files\SEGGER\JLink_V982"
+
+JLink.exe -CommanderScript flash_lfs.jlink
 
 
 # !/bin/bash
